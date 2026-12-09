@@ -17,7 +17,7 @@
     Fe: { nom: 'Hierro', corto: 'Hierro', de: 'hierro', f: 'Fe', M: 55.85, Mr: 55.8, tex: 'Fe', rho: 7.87, banda: '#33393f', part: [['átomos', 1]], modelo: D.MODELOS.metal('Fe'), pie: '<b>Átomos de hierro</b> · un punto del montón, ampliado 50 millones de veces' },
     Cu: { nom: 'Cobre', corto: 'Cobre', de: 'cobre', f: 'Cu', M: 63.55, Mr: 63.5, tex: 'Cu', rho: 8.96, banda: '#a85c33', part: [['átomos', 1]], modelo: D.MODELOS.metal('Cu'), pie: '<b>Átomos de cobre</b> · un punto del montón, ampliado 50 millones de veces' },
     NaCl: { nom: 'Sal común', corto: 'Sal común', de: 'sal común', f: 'NaCl', M: 58.44, Mr: 58.5, tex: 'NaCl', rho: 2.16, banda: '#8d99a3', part: [['unidades fórmula', 1], ['iones en total', 2], ['iones Na⁺', 1], ['iones Cl⁻', 1]], modelo: D.MODELOS.NaCl, pie: '<b>Iones Na⁺ y Cl⁻</b> alternados: no hay moléculas · ampliado 50 millones de veces' },
-    agua: { nom: 'Agua', corto: 'Agua', de: 'agua', f: 'H₂O', M: 18.02, Mr: 18, tex: 'agua', rho: 1, banda: '#2a74b5', part: [['moléculas', 1], ['átomos en total', 3], ['átomos de H', 2], ['átomos de O', 1]], modelo: D.MODELOS.agua, pie: '<b>Moléculas de agua</b> · una gota, ampliada 50 millones de veces' },
+    agua: { nom: 'Agua', corto: 'Agua', de: 'agua', f: 'H₂O', M: 18.02, Mr: 18, tex: 'agua', rho: 1, banda: '#2a74b5', part: [['moléculas', 1], ['átomos en total', 3], ['átomos de H', 2], ['átomos de O', 1]], modelo: D.MODELOS.agua, pie: '<b>Moléculas de agua</b> · un punto del agua, ampliado 50 millones de veces' },
     CaCO3: { nom: 'Carbonato de calcio', corto: 'CaCO₃', de: 'carbonato de calcio', f: 'CaCO₃', M: 100.09, Mr: 100, tex: 'CaCO3', rho: 2.71, banda: '#6f7a83', part: [['unidades fórmula', 1], ['iones Ca²⁺', 1], ['átomos de O', 3]], modelo: D.MODELOS.CaCO3, pie: '<b>Iones Ca²⁺ y CO₃²⁻</b> · ampliado 50 millones de veces' }
   };
   const ORDEN = ['C', 'Al', 'S', 'Fe', 'Cu', 'NaCl', 'agua', 'CaCO3'];
@@ -43,8 +43,8 @@
     'Y, sin embargo, un mol de moléculas de agua cabe en un sorbo: <b>18 mL</b>. Así de pequeñas son.'
   ];
   const PIENSA = [
-    ['Un mol de hierro y un mol de azufre: ¿cuál pesa más? ¿Y cuál ocupa más? Míralos en el estante.', 'Pesa más el hierro (55,85 g frente a 32,06 g), pero ocupa más el azufre. En los dos viales hay el mismo número de átomos.'],
-    ['¿Dónde hay más átomos: en 10 g de carbono o en 10 g de cobre? Pésalos y mira la cuenta.', 'En el carbono: 10 g son 0,83 mol; de cobre, solo 0,16 mol. Cada átomo de cobre pesa más de cinco veces lo que uno de carbono.'],
+    ['Un mol de hierro y un mol de azufre: ¿cuál tiene más masa? ¿Y cuál ocupa más? Míralos en el estante.', 'Tiene más masa el hierro (55,85 g frente a 32,06 g), pero ocupa más el azufre. En los dos viales hay el mismo número de átomos.'],
+    ['¿Dónde hay más átomos: en 10 g de carbono o en 10 g de cobre? Pésalos y mira la cuenta.', 'En el carbono: 10 g son 0,83 mol; de cobre, solo 0,16 mol. Cada átomo de cobre tiene más de cinco veces la masa de uno de carbono.'],
     ['En un mol de agua, ¿cuántos moles de átomos de hidrógeno hay?', 'Dos: cada molécula H₂O lleva 2 átomos de H. Con el agua en la balanza, cámbialo en «número de…».']
   ];
 
@@ -119,7 +119,7 @@
       D.tarro(g, 680 + i * 100, APOYO, { w: 88, h: 124, tipo: q.tex, nivel: k === 'agua' ? .6 : [.55, .4, .6][i], tapa: true, et: [q.corto === 'Sal común' ? 'Sal' : q.corto === 'CaCO₃' ? 'Carbonato' : q.corto, q.f], banda: q.banda }); });
     // modelo de partículas
     D.modelo(L.pared, 816, 150, 98, 'MODELO · NO ES UNA FOTO', s.modelo);
-    const pm = $('#pie-modelo'); pm.innerHTML = s.pie; pm.style.left = '704px'; pm.style.width = '224px'; pm.style.top = '256px'; pm.hidden = false;
+    const pm = $('#pie-modelo'); pm.innerHTML = s.pie + '. Los colores son un código'; pm.style.left = '704px'; pm.style.width = '224px'; pm.style.top = '256px'; pm.hidden = false;
     const pz = agua ? 'gota' : 'pizca';
     mandos.innerHTML = `<button class="bot" data-m="menos" aria-label="Quitar una ${pz}">− ${pz}</button><button class="bot" data-m="quitar">Quitar</button><button class="bot lleno" data-m="echar">Echar <small>(mantén)</small></button><button class="bot" data-m="mas" aria-label="Echar una ${pz}">＋ ${pz}</button>`;
     cablearMandos();
@@ -276,7 +276,7 @@
     txt(L.detras, 798, APOYO - 80, 'y 1 mol de hierro', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#14202b' });
     el('path', { d: `M774 ${APOYO - 72} L764 ${APOYO - 64} M822 ${APOYO - 72} L832 ${APOYO - 64}`, stroke: '#14202b', 'stroke-width': 1, fill: 'none' }, L.detras);
     const gi = D.modelo(L.pared, 816, 150, 98, 'MODELO · NO ES UNA FOTO', () => {});
-    mols = []; for (let k = 0; k < 90; k++) { const a = Math.random() * 6.283, rr = Math.sqrt(Math.random()) * 88, d = Math.random() * 6.283; mols.push({ x: rr * Math.cos(a), y: rr * Math.sin(a), vx: Math.cos(d), vy: Math.sin(d), g: D.moleculaGas(gi, st.gas) }); }
+    molCapa = gi; crearMoleculas(); D.escalaNm(el('g', {}, gi.parentNode), 816, 232);
     cg.guia = el('line', { x1: 251, y1: 300, x2: 816 - 98 * .86, y2: 150 + 98 * .5, stroke: '#14202b', 'stroke-width': .9, 'stroke-dasharray': '2 3' }, L.fx); cg.ojo = el('circle', { cx: 251, cy: 300, r: 5, fill: 'none', stroke: '#14202b', 'stroke-width': 1.3 }, L.fx);
     const pm = $('#pie-modelo'); pm.style.left = '704px'; pm.style.width = '224px'; pm.style.top = '256px'; pm.hidden = false;
     mandosGas.hidden = false;
@@ -289,6 +289,21 @@
       r.oninput = () => { const v = +r.value; if (V(v) > 33) { r.value = k === 'p' && st.cond === 'bar' ? .99 : st[k]; topeCaja(); return; } st[k] = v; if (k !== 'n') st.cond = Object.keys(COND).find(c => COND[c].t === st.t && Math.abs(COND[c].p - st.p) < .004 && c !== 'bar') || null; actGas(); }; });
     st.lidY = yTapa(volGas(st.n, st.t, st.p)); actGas();
   }
+  // Modelo del gas: lo que se vería por un tubo de 6 nm de ancho y 15 nm de fondo, ampliado 30 millones
+  // de veces. A 0 °C y 1 atm caben unas 12 moléculas (2,69 · 10²⁵ por m³). No chocan con nada: el recorrido
+  // libre medio (unos 70 nm) es mucho mayor que la ventana, así que cruzan en línea recta y entran otras.
+  let molCapa = null;
+  const R_VENTANA = 104, FONDO = 450;
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random());
+  function ejeAzar() { const z = 2 * Math.random() - 1, a = 6.2832 * Math.random(), r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; }
+  function crearMoleculas() {
+    molCapa.textContent = ''; mols = [];
+    for (let k = 0; k < 34; k++) { const a = Math.random() * 6.2832, rr = Math.sqrt(Math.random()) * R_VENTANA, u = ejeAzar(); let e = ejeAzar();
+      const d = e[0] * u[0] + e[1] * u[1] + e[2] * u[2]; e = e.map((v, i) => v - d * u[i]); const n = Math.hypot(e[0], e[1], e[2]) || 1;
+      mols.push({ x: rr * Math.cos(a), y: rr * Math.sin(a), z: Math.random(), v: [gauss(), gauss(), gauss()], u, e: e.map(v => v / n), w: 1.2 + 2.2 * Math.random(), M: null }); }
+    mols.sort((p, q) => p.z - q.z); mols.forEach(m => { m.M = D.moleculaGas(molCapa, st.gas); });
+    mols.hecho = false;
+  }
   function topeCaja() { chip('La caja no da para más de 33 L', 'aviso', 2600, 348, 228); }
   function actGas() {
     const g = GAS[st.gas], oc = st.pide && !st.pide.visto;
@@ -296,9 +311,9 @@
     $('#v-t').textContent = fmt(st.t, 0) + ' °C'; $('#v-p').textContent = st.cond === 'bar' ? '1,00 bar' : fmt(st.p, 2) + ' atm'; $('#v-n').textContent = oc ? '? mol' : fmt(st.n, 2) + ' mol';
     mandosGas.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.k === st.cond));
     cg.rot.textContent = (oc ? '?' : fmt(st.n, 2)) + ' mol de ' + g.f;
-    const vm = R * (st.t + 273.15) / st.p, dens = 22.414 / vm, vis = clamp(Math.round(46 * dens), 8, 90);
-    mols.forEach((m, i) => m.g.setAttribute('display', i < vis ? 'inline' : 'none'));
-    $('#pie-modelo').innerHTML = `<b>${g.part === 'átomos' ? 'Átomos' : 'Moléculas'} de ${g.f}</b> · ampliado 5 millones de veces: casi todo es hueco`;
+    const vm = R * (st.t + 273.15) / st.p, dens = 22.414 / vm, vis = clamp(Math.round(12.2 * dens), 1, mols.length);
+    mols.forEach((m, i) => m.M.g.setAttribute('display', (i * 7) % mols.length < vis ? 'inline' : 'none'));
+    $('#pie-modelo').innerHTML = `<b>${g.part === 'átomos' ? 'Átomos' : 'Moléculas'} de ${g.f}</b> · 30 millones de veces mayor y a cámara muy lenta. Entre ${g.part === 'átomos' ? 'ellos' : 'ellas'} no hay nada: vacío`;
     pintarCol(); actPista();
   }
   function pasoGases(dt) {
@@ -310,10 +325,17 @@
     cg.pildora.setAttribute('transform', D.CAJA.yb - st.lidY < 48 ? 'translate(0 -56)' : '');
     cg.lect.textContent = fmt((D.CAJA.yb - st.lidY) / 10 * 28.2 * 28.2 / 1000, 1) + ' L';
     if (MOV_REDUCIDO && mols.hecho) return; mols.hecho = true;
-    const v = 34 * Math.sqrt((st.t + 273.15) / 273.15) * Math.sqrt(32 / GAS[st.gas].M) * (MOV_REDUCIDO ? 0 : 1), Rm = 90;
-    mols.forEach(m => { m.x += m.vx * v * dt; m.y += m.vy * v * dt; const d = Math.hypot(m.x, m.y);
-      if (d > Rm) { const nx = m.x / d, ny = m.y / d, pe = m.vx * nx + m.vy * ny; if (pe > 0) { m.vx -= 2 * pe * nx; m.vy -= 2 * pe * ny; } m.x = nx * Rm; m.y = ny * Rm; }
-      m.g.setAttribute('transform', `translate(${(816 + m.x).toFixed(1)} ${(150 + m.y).toFixed(1)}) rotate(${(Math.atan2(m.vy, m.vx) * 57.3).toFixed(0)})`); });
+    const sig = (MOV_REDUCIDO ? 0 : 19) * Math.sqrt((st.t + 273.15) / 273.15) * Math.sqrt(32 / GAS[st.gas].M), giro = Math.sqrt((st.t + 273.15) / 273.15);
+    mols.forEach(m => {
+      m.x += m.v[0] * sig * dt; m.y += m.v[1] * sig * dt; m.z += m.v[2] * sig * dt / FONDO;
+      if (m.z > 1 || m.z < 0) m.z -= Math.floor(m.z);
+      if (m.x * m.x + m.y * m.y > R_VENTANA * R_VENTANA) { // sale de la ventana: entra otra por otro punto del borde
+        for (let i = 0; i < 12; i++) { const a = Math.random() * 6.2832, nx = Math.cos(a), ny = Math.sin(a); if (m.v[0] * nx + m.v[1] * ny < 0 || i === 11) { m.x = nx * R_VENTANA * .999; m.y = ny * R_VENTANA * .999; break; } }
+        m.z = Math.random(); }
+      // voltereta: el eje u gira alrededor de e (perpendicular a u)
+      const a = m.w * giro * dt * (MOV_REDUCIDO ? 0 : 1), c = Math.cos(a), s2 = Math.sin(a), u = m.u, e = m.e, cr = [e[1] * u[2] - e[2] * u[1], e[2] * u[0] - e[0] * u[2], e[0] * u[1] - e[1] * u[0]];
+      m.u = [u[0] * c + cr[0] * s2, u[1] * c + cr[1] * s2, u[2] * c + cr[2] * s2];
+      D.ponerMolecula(m.M, 816 + m.x, 150 + m.y, m.z, m.u); });
   }
 
   // =====================================================================
@@ -357,7 +379,7 @@
   function nuevaPeticion() {
     const M = masaMolar(); let p;
     if (st.modo === 'gases') { const ops = [.25, .5, .75, 1.25].filter(n => Math.abs(n - st.n) > .01 && volGas(n, st.t, st.p) <= 33), n = ops[Math.floor(Math.random() * ops.length)] || .5;
-      p = { n, txt: `mete <b>${fmt(n * M, 2)} g de ${GAS[st.gas].f}</b> en la caja. ¿Cuántos moles son? ¿Hasta dónde subirá la tapa?` }; }
+      p = { n, txt: `mete <b>${fmt(n * M, 2)} g de ${GAS[st.gas].f}</b> en la caja. ¿Qué cantidad de sustancia es? ¿Hasta dónde subirá la tapa?` }; }
     else { const s = SUS[st.sus], ops = [.25, .5, .75, 1.5, 2].filter(n => n * M <= 190 && (!st.pide || st.pide.n !== n)), n = ops[Math.floor(Math.random() * ops.length)];
       p = { n, txt: (Math.random() < .5 ? `<b>${fmt(n, 2)} mol de ${s.de}</b>.` : `<b>${fmtSci(n * NA)} ${s.part[0][0]} de ${s.de}</b>.`) + ' Calcula cuántos gramos son y pésalos.' }; }
     p.visto = false; st.pide = p; st.pasos = false;
@@ -396,13 +418,13 @@
     const paso = !cont ? 1 : c.fase === 'contar' ? 2 : 3;
     let li = '';
     li += cont ? `<li class="hecho"><i>✓</i><span>Cuenta ${cont.n} ${g.pl} y pésal${as}: <b>${fmt(cont.m, 2)} g</b></span></li>`
-      : `<li class="ahora"><i>1</i><div><b>Cuenta 10 ${g.pl} y pésal${as}</b><span>${F ? 'Una sola' : 'Uno solo'} pesa tan poco que la balanza casi no l${F ? 'a' : 'o'} nota${c.n ? ': llevas ' + c.n + ' (' + fmt(masaContada(c.n), 2) + ' g)' : ''}.</span></div></li>`;
+      : `<li class="ahora"><i>1</i><div><b>Cuenta 10 ${g.pl} y pésal${as}</b><span>${F ? 'Una sola' : 'Uno solo'} tiene tan poca masa que la balanza casi no l${F ? 'a' : 'o'} nota${c.n ? ': llevas ' + c.n + ' (' + fmt(masaContada(c.n), 2) + ' g)' : ''}.</span></div></li>`;
     li += !cont ? `<li><i>2</i><span>Divide para saber la masa de ${una}</span></li>`
       : paso === 2 ? `<li class="ahora"><i>2</i><div><b>Masa de ${una}: ${fmt(cont.m, 2)} g / ${cont.n} = ${fu(mu)} g</b><span>Ya no hace falta contar más. Toca el tarro y echa un puñado.</span></div></li>`
         : `<li class="hecho"><i>✓</i><span>Masa de ${una}: ${fmt(cont.m, 2)} g / ${cont.n} = <b>${fu(mu)} g</b></span></li>`;
     if (paso < 3) li += `<li><i>3</i><span>Pesa el puñado y divide</span></li>`;
     else if (c.resp === 'ok' || c.resp === 'visto') li += `<li class="hecho"><i>✓</i><span>Pesa el puñado y divide: <b>${fmt(c.mP, 2)} g</b></span></li>`;
-    else li += `<li class="ahora"><i>3</i><div><b>Pesa el puñado y divide</b><span>${c.resp === 'mal' ? 'No cuadra. Divide la masa del puñado entre la masa de ' + una + '.' : 'Si cada ' + una + ' pesa ' + fu(mu) + ' g, la balanza te dice cuánt' + as + ' hay.'}</span>
+    else li += `<li class="ahora"><i>3</i><div><b>Pesa el puñado y divide</b><span>${c.resp === 'mal' ? 'No cuadra. Divide la masa del puñado entre la masa de ' + una + '.' : 'Si la masa de cada ' + una + ' es ' + fu(mu) + ' g, la balanza te dice cuánt' + as + ' hay.'}</span>
         <span class="resp"><label for="resp-n">¿Cuánt${as}?</label><input class="caja" id="resp-n" inputmode="numeric" autocomplete="off" value="${c.valor}"><button class="bot chico lleno" data-a="comprobar">Comprobar</button>${c.resp === 'mal' ? '<button class="bot chico" data-a="ver">Ver</button>' : ''}</span></div></li>`;
     let res = '';
     if (paso === 3 && (c.resp === 'ok' || c.resp === 'visto')) { const est = Math.round(c.mP / mu);
@@ -421,16 +443,16 @@
       const f = [['arroz', '10,0 g', '0,32'], ['lenteja', '31,0 g', '1'], ['garbanzo', '260 g', '8,4']];
       col.innerHTML = hoja('h-contar', htmlContar()) +
         hoja('h-tabla', `<div class="cab"><h2>Mismo número, distinta masa</h2></div>
-          <table class="t3"><tr><th>500 unidades de…</th><th>pesan</th><th>una, frente<small>a la lenteja</small></th></tr>${f.map(([k, m, r]) => `<tr data-v="${k}"${k === st.leg ? ' class="calc"' : ''}><td>${LEG[k].nom}</td><td>${m}</td><td>${r}</td></tr>`).join('')}</table>
+          <table class="t3"><tr><th>500 unidades de…</th><th>masa</th><th>una, frente<small>a la lenteja</small></th></tr>${f.map(([k, m, r]) => `<tr data-v="${k}"${k === st.leg ? ' class="calc"' : ''}><td>${LEG[k].nom}</td><td>${m}</td><td>${r}</td></tr>`).join('')}</table>
           <div class="barras">${f.map(([k], i) => `<i style="width:${[3.8, 12, 100][i]}%"${k === st.leg ? ' class="on"' : ''}></i>`).join('')}</div>
-          <div class="fia" style="margin-bottom:8px"><b>Masa relativa:</b> sin saber cuánto pesa un garbanzo, sabes que pesa 8,4 veces lo que una lenteja. Así compararon los químicos los átomos.</div>`) +
+          <div class="fia" style="margin-bottom:8px"><b>Masa relativa:</b> sin saber la masa de un garbanzo, sabes que es 8,4 veces la de una lenteja. Así compararon los químicos los átomos.</div>`) +
         hoja('h-sigue', `<div class="guion-cerrado"><span><b>¿Y con átomos?</b> Igual, pero el paquete es el mol.</span><button class="bot" data-a="ir-mol">Un mol de cada →</button></div>`);
     } else {
       const vm = R * (st.t + 273.15) / st.p;
       col.innerHTML = hoja('h-cuenta', htmlCuenta()) +
         hoja('h-gases', `<div class="cab"><h2>Un mol de cada gas</h2><span class="nota">${fmt(st.t, 0)} °C · ${st.cond === 'bar' ? '1 bar' : fmt(st.p, 2).replace(/,00$/, '') + ' atm'}</span></div>
           <table class="t3"><tr><th>Gas</th><th>masa</th><th>volumen</th><th>partículas</th></tr>${ORDEN_GAS.map(k => `<tr data-v="${k}"${k === st.gas ? ' class="calc"' : ''}><td>${GAS[k].f}</td><td>${fmtM(k)} g</td><td>${fmt(vm, 1)} L</td><td>6,02 · 10²³</td></tr>`).join('')}</table>
-          ${st.pide ? '' : '<p class="tecnico">Solo vale para gases (modelo de gas ideal). Un mol de agua líquida ocupa 18 mL; hervida a 100 °C, 30,6 L.</p>'}`);
+          ${st.pide ? '' : '<p class="tecnico">Solo vale para gases (modelo de gas ideal). Un mol de agua líquida ocupa 18 mL; como vapor a 100 °C, 30,6 L.</p>'}`);
     }
   }
   col.addEventListener('click', e => {
@@ -495,7 +517,7 @@
     if (st.anim) return;
     if (st.modo === 'contar') { if (!LEG[k] || k === st.leg) return; st.leg = k; reiniciarContar(); construir(); }
     else if (st.modo === 'mol') { if (!SUS[k] || k === st.sus) return; st.sus = k; st.m = 0; st.part = 0; st.pide = null; construir(); }
-    else { if (!GAS[k] || k === st.gas) return; st.gas = k; if (st.pide) st.pide = null; const gi = mols[0] && mols[0].g.parentNode; mols.forEach(m => { m.g.remove(); m.g = D.moleculaGas(gi, k); }); mols.hecho = false; pintarCabecera(); actGas(); }
+    else { if (!GAS[k] || k === st.gas) return; st.gas = k; if (st.pide) st.pide = null; mols.forEach(m => { m.M.g.remove(); m.M = D.moleculaGas(molCapa, k); }); mols.hecho = false; pintarCabecera(); actGas(); }
   }
   function cambiarModo(m) { if (m === st.modo || st.anim) return; const antes = st.modo; st.modo = m; st.pide = null; st.pasos = false; construir(m === 'gases' || antes === 'gases' ? 'aleja' : ''); if (document.body.classList.contains('movil')) centrarBanco(); }
 
@@ -567,14 +589,14 @@
   $('#ayuda-cuerpo').innerHTML = `
     <p>Los átomos son demasiado pequeños para contarlos de uno en uno. Los químicos los cuentan <b>pesando</b>, por paquetes: el paquete se llama <b>mol</b> y lleva 6,022 · 10²³ partículas.</p>
     <h3>Contar pesando</h3>
-    <ul><li>Cuenta 10 lentejas con <b>＋1</b> y <b>＋10</b> y mira lo que pesan.</li><li>Toca el tarro para echar un puñado: con la balanza y una división sabes cuántas hay.</li><li>Cambia a garbanzos o arroz tocando su tarro.</li></ul>
+    <ul><li>Cuenta 10 lentejas con <b>＋1</b> y <b>＋10</b> y mira su masa en la balanza.</li><li>Toca el tarro para echar un puñado: con la balanza y una división sabes cuántas hay.</li><li>Cambia a garbanzos o arroz tocando su tarro.</li></ul>
     <h3>Un mol de cada</h3>
-    <ul><li>Mantén pulsado <b>Echar</b> (o el tarro) para llevar sustancia a la balanza. Afina con <b>＋ pizca</b> y <b>− pizca</b>.</li><li>Cuando la cuenta marque 1,00 mol aparece el sello: toca el vial para guardarlo en el estante.</li><li>Todos los viales del estante llevan el mismo número de partículas; ni pesan ni ocupan lo mismo.</li><li><b>Pide una cantidad</b> te propone una cantidad en moles o en partículas para que la peses.</li></ul>
+    <ul><li>Mantén pulsado <b>Echar</b> (o el tarro) para llevar sustancia a la balanza. Afina con <b>＋ pizca</b> y <b>− pizca</b>.</li><li>Cuando la cuenta marque 1,00 mol aparece el sello: toca el vial para guardarlo en el estante.</li><li>Todos los viales del estante llevan el mismo número de partículas; ni tienen la misma masa ni ocupan lo mismo.</li><li><b>Pide una cantidad</b> te propone una cantidad en moles o en partículas para que la peses.</li></ul>
     <h3>Gases</h3>
-    <ul><li>La tapa de la caja sube y baja sola: marca el volumen del gas.</li><li>Cambia de gas arriba: con la misma cantidad, temperatura y presión, el volumen no cambia.</li><li>Elige unas condiciones o mueve temperatura, presión y cantidad.</li></ul>
+    <ul><li>La tapa de la caja sube y baja sola: marca el volumen del gas.</li><li>Cambia de gas arriba: con la misma cantidad, temperatura y presión, el volumen no cambia.</li><li>El gas no se ve: es incoloro. La tapa libre iguala la presión de dentro con la de fuera, que es la que eliges.</li><li>En el modelo las moléculas no chocan con ningún borde: cruzan la ventana y entran otras. Las más ligeras van más deprisa.</li><li>Elige unas condiciones o mueve temperatura, presión y cantidad.</li></ul>
     <h3>Teclado</h3>
     <p><kbd>Tab</kbd> recorre los mandos y los objetos del banco; <kbd>Espacio</kbd> o <kbd>Intro</kbd> los activan (mantenlo en «Echar»). Los deslizadores se mueven con las flechas. <kbd>Esc</kbd> cierra los paneles.</p>
-    <p class="nota">El modelo de partículas es un dibujo a escala, no una foto. Las masas de cada grano y de cada cucharada varían un poco, como en el laboratorio.</p>`;
+    <p class="nota">El modelo de partículas es un dibujo a escala, no una foto: los colores son un código (un átomo suelto no tiene color ni brillo) y entre las partículas no hay aire, hay vacío. En los viales se ve el volumen del sólido en grano o en polvo, con sus huecos. Las masas de cada grano y de cada cucharada varían un poco, como en el laboratorio.</p>`;
 
   leerParametros(); ajustar(); construir();
   window.addEventListener('resize', ajustar);

@@ -197,14 +197,27 @@
         if ((i + j) % 2 === 0) at(g, x, y, 11.5, 'Ca');
         else { const a0 = rnd() * 2.1; for (let k = 0; k < 3; k++) at(g, x + 10 * Math.cos(a0 + k * 2.094), y + 10 * Math.sin(a0 + k * 2.094), 7, 'O'); at(g, x, y, 5.5, 'C'); } } }
   };
-  // Molécula de gas dibujada en el origen (para moverla con transform)
+  // Moléculas de gas a escala (×30 millones: 1 nm = 30 px). Posiciones a lo largo del eje y radios
+  // de Van der Waals en nm; se dibujan como esferas solapadas y se proyectan según su orientación.
+  const NM = 30;
+  const GEOM = {
+    H2: [['H', -.037, .12], ['H', .037, .12]], He: [['He', 0, .14]], N2: [['N', -.055, .155], ['N', .055, .155]],
+    O2: [['O', -.0605, .152], ['O', .0605, .152]], CO2: [['O', -.116, .152], ['C', 0, .17], ['O', .116, .152]]
+  };
   function moleculaGas(g, gas) {
-    const m = el('g', {}, g);
-    el('line', { x1: -15, y1: 0, x2: -6, y2: 0, stroke: '#8fb6d6', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .3 }, m);
-    if (gas === 'He') at(m, 0, 0, 3.4, 'He');
-    else if (gas === 'CO2') { at(m, -5, 0, 3, 'O'); at(m, 5, 0, 3, 'O'); at(m, 0, 0, 2.7, 'C'); }
-    else { const id = gas === 'H2' ? 'H' : gas === 'N2' ? 'N' : 'O', r = gas === 'H2' ? 2.2 : 2.9; at(m, -r * .76, 0, r, id); at(m, r * .76, 0, r, id); }
-    return m;
+    const m = el('g', {}, g), at = GEOM[gas].map(([e, p, r]) => ({ p: p * NM, r: r * NM, c: el('circle', { r: r * NM, fill: `url(#a${e})`, stroke: '#05090c', 'stroke-opacity': .55, 'stroke-width': .5 }, m) }));
+    return { g: m, at, orden: 0 };
+  }
+  // Coloca una molécula: centro (x, y), profundidad z (0 lejos, 1 cerca) y eje u (vector unitario 3D)
+  function ponerMolecula(M, x, y, z, u) {
+    const k = .68 + .64 * z, n = M.at.length;
+    if (n > 1) { const orden = u[2] >= 0 ? 1 : -1; if (orden !== M.orden) { M.orden = orden; const l = orden > 0 ? M.at : M.at.slice().reverse(); l.forEach(a => M.g.appendChild(a.c)); } }
+    for (let i = 0; i < n; i++) { const a = M.at[i]; a.c.setAttribute('cx', (x + a.p * u[0] * k).toFixed(1)); a.c.setAttribute('cy', (y + a.p * u[1] * k).toFixed(1)); a.c.setAttribute('r', (a.r * k * (1 + .1 * a.p * u[2] / (a.r || 1))).toFixed(2)); }
+    M.g.setAttribute('opacity', (.6 + .4 * z).toFixed(2));
+  }
+  function escalaNm(g, cx, cy) { // barra de 1 nm dentro del modelo
+    el('path', { d: `M${cx - 15} ${cy} h${NM} M${cx - 15} ${cy - 4} v8 M${cx + 15} ${cy - 4} v8`, stroke: '#e8eef2', 'stroke-width': 1.4, fill: 'none', opacity: .9 }, g);
+    txt(g, cx, cy - 8, '1 nm', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#e8eef2' });
   }
   function guia(p, x1, y1, x2, y2) { el('line', { x1, y1, x2, y2, stroke: '#14202b', 'stroke-width': .9, 'stroke-dasharray': '2 3' }, p); el('circle', { cx: x1, cy: y1, r: 5, fill: 'none', stroke: '#14202b', 'stroke-width': 1.3 }, p); }
 
@@ -276,7 +289,7 @@
     sombra(p, cx, L + 30, .3);
     el('rect', { x: x0 - 8, y: yb, width: L + 16, height: 8, rx: 2, fill: '#dfe6eb', stroke: '#7f95a5', 'stroke-width': 1 }, p);
     el('rect', { x: x0 - 6, y: yb + 1, width: L + 12, height: 2, fill: '#fff', opacity: .7 }, p);
-    const gas = el('rect', { x: x0, y: yb - 100, width: L, height: 100, fill: 'url(#gGas)' }, p);
+    const gas = el('rect', { x: x0, y: yb - 100, width: L, height: 100, fill: 'none' }, p);
     el('rect', { x: x0 - 6, y: yb - alto, width: L + 12, height: alto, fill: 'url(#gMeta)', stroke: '#6d8ea5', 'stroke-width': 1.4 }, p);
     el('rect', { x: x0, y: yb - alto, width: L, height: alto, fill: 'none', stroke: '#9db6c6', 'stroke-width': .8 }, p);
     el('rect', { x: x0 + 8, y: yb - alto + 10, width: 5, height: alto - 30, rx: 2.5, fill: '#fff', opacity: .45 }, p);
@@ -330,5 +343,5 @@
     txt(p, px, APOYO - 140, '1,5 L', { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#fff' });
   }
 
-  window.D = { W, H, APOYO, PLATO, VIAL_W, VIAL_H, CAJA, el, txt, instalar, limpiarDefs, recorte, sombra, sombraMuro, patron, suelto, monton, tarro, vial, modelo, MODELOS, moleculaGas, guia, sello, balda, tarjeta, nota, tablaPared, fondoGases, cajaGas, balon, botella, TEX, setSemilla(s) { semilla = s; }, rnd };
+  window.D = { W, H, APOYO, PLATO, VIAL_W, VIAL_H, CAJA, el, txt, instalar, limpiarDefs, recorte, sombra, sombraMuro, patron, suelto, monton, tarro, vial, modelo, MODELOS, moleculaGas, ponerMolecula, escalaNm, guia, sello, balda, tarjeta, nota, tablaPared, fondoGases, cajaGas, balon, botella, TEX, setSemilla(s) { semilla = s; }, rnd };
 })();
