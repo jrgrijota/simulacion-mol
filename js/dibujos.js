@@ -324,7 +324,7 @@
     for (let i = 0; i < 520; i++) el('circle', { cx: f1(bx + (rnd() * 2 - 1) * br), cy: f1(APOYO - br + (rnd() * 2 - 1) * br), r: .9, fill: i % 2 ? '#5e2a0b' : '#ffd0a0' }, gi);
     el('path', { d: `M${bx - br} ${APOYO - br} h${2 * br} M${bx} ${APOYO - 2 * br} v${2 * br} M${bx - br * .8} ${APOYO - br * 1.6} Q${bx - br * .25} ${APOYO - br} ${bx - br * .8} ${APOYO - br * .4} M${bx + br * .8} ${APOYO - br * 1.6} Q${bx + br * .25} ${APOYO - br} ${bx + br * .8} ${APOYO - br * .4}`, fill: 'none', stroke: '#3a1a07', 'stroke-width': 3, opacity: .85 }, p);
     el('ellipse', { cx: bx - 42, cy: APOYO - br - 52, rx: 30, ry: 18, fill: '#fff', opacity: .2, transform: `rotate(-30 ${bx - 42} ${APOYO - br - 52})` }, p);
-    txt(p, bx, APOYO - 2 * br - 12, 'Balón: 7 L', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#14202b' });
+    txt(p, bx, APOYO - 2 * br - 12, i18n.t("Balón: 7 L"), { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#14202b' });
   }
   function botella(p, px) {
     sombra(p, px, 96, .26);
