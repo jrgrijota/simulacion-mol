@@ -561,7 +561,7 @@
   document.addEventListener('click', () => cerrarPops());
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarPops(); cerrarAyuda(); } });
   $('#c-fijo').onchange = () => { $('#enlace-clase').value = enlace(); };
-  $('#b-copiar').onclick = function () { const i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } this.textContent = i18n.t("Copiado"); const b = this; setTimeout(() => { b.textContent = i18n.t("Copiar enlace"); }, 1500); };
+  $('#b-copiar').onclick = function () { const i = $('#enlace-clase'); i.select(); try { navigator.clipboard.writeText(i.value).catch(() => { try { document.execCommand('copy'); } catch (x) { } }); } catch (e) { document.execCommand('copy'); } this.textContent = i18n.t("Copiado"); const b = this; setTimeout(() => { b.textContent = i18n.t("Copiar enlace"); }, 1500); };
   document.querySelectorAll('input[name=masas]').forEach(r => { r.onchange = () => { if (st.anim) return; st.redondeo = r.value === 'redondeadas' && r.checked; st.pide = null; construir(); }; });
   document.querySelectorAll('#modo button').forEach(b => { b.onclick = () => cambiarModo(b.dataset.v); });
   $('#sus').onchange = function () { cambiarSus(this.value); };
