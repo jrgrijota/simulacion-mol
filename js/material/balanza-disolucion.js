@@ -223,7 +223,7 @@
       if (lab.bal.tara) txt(g, x0 + 24, top + 81, 'TARA', { 'font-size': 11, 'font-weight': 700, fill: '#161d18', 'letter-spacing': -.3 });
     }
     [['ON', x0 + 220, 'on'], ['TARA', x0 + 274, 'tara']].forEach(function (t) {
-      var k = el('g', { role: 'button', tabindex: 0, 'aria-label': t[0] === 'ON' ? 'Encender o apagar la balanza' : 'Tarar la balanza', 'data-tecla': t[2], style: 'cursor:pointer' }, g);
+      var k = el('g', { role: 'button', tabindex: 0, 'aria-label': (function (s) { return window.i18n ? window.i18n.t(s) : s; })(t[0] === 'ON' ? 'Encender o apagar la balanza' : 'Tarar la balanza'), 'data-tecla': t[2], style: 'cursor:pointer' }, g);
       el('rect', { x: t[1], y: top + 45, width: 48, height: 38, rx: 6, fill: '#0c1115' }, k);
       el('rect', { x: t[1], y: top + 43, width: 48, height: 38, rx: 6, fill: 'url(#gTecla)', stroke: '#005a80', 'stroke-width': 2 }, k);
       el('rect', { x: t[1] + 3, y: top + 45, width: 42, height: 5, rx: 2.5, fill: '#fff', opacity: .9 }, k);

@@ -217,5 +217,7 @@ window.I18N_PT = {
   "agua": "água",
   "gota": "gota",
   "pizca": "pitada",
-  "<b>{0} {1} de {2}</b>.": "<b>{0} {1} de {2}</b>."
+  "<b>{0} {1} de {2}</b>.": "<b>{0} {1} de {2}</b>.",
+  "Encender o apagar la balanza": "Ligar ou desligar a balança",
+  "Tarar la balanza": "Tarar a balança"
 };
